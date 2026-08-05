@@ -1,0 +1,42 @@
+poll_interval: 40s
+command_timeout: 10s
+cooldown_samples: 1
+failure_limit: 3
+hysteresis_celsius: 0
+ipmitool_path: /usr/bin/ipmitool
+
+banks:
+  - id: 1
+    sensor: "CPU 1 Temp"
+  - id: 2
+    sensor: "CPU 2 Temp"
+
+curve:
+  - min_temperature: 0
+    fan_value: "0x12"
+  - min_temperature: 40
+    fan_value: "0x30"
+  - min_temperature: 45
+    fan_value: "0x35"
+  - min_temperature: 50
+    fan_value: "0x3a"
+  - min_temperature: 55
+    fan_value: "0x40"
+  - min_temperature: 60
+    fan_value: "0x50"
+  - min_temperature: 65
+    fan_value: "0x60"
+  - min_temperature: 70
+    fan_value: "0x70"
+  - min_temperature: 75
+    fan_value: "0x80"
+  - min_temperature: 80
+    fan_value: "0x90"
+  - min_temperature: 85
+    fan_value: "0xa0"
+  - min_temperature: 90
+    fan_value: "0xff"
+
+# No universal safe critical threshold is assumed for PCH, VR, or DIMM sensors.
+# Enable only after confirming the limit for this machine's installed hardware.
+auxiliary_sensors: []

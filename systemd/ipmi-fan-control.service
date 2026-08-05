@@ -1,0 +1,22 @@
+[Unit]
+Description=IPMI fan control daemon
+After=systemd-modules-load.service
+# On some systems systemd does not activate dev-ipmi0.device even though the
+# kernel has created /dev/ipmi0. Check the device path directly instead.
+ConditionPathExists=/dev/ipmi0
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/sbin/ipmi-fan-control --config /etc/ipmi-fan-control/config.yaml
+# A second, best-effort safety action if the daemon stops unexpectedly.
+ExecStopPost=/usr/bin/ipmitool raw 0x3a 0x07 0x01 0xFF 0x01
+ExecStopPost=/usr/bin/ipmitool raw 0x3a 0x07 0x02 0xFF 0x01
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=10s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
